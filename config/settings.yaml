@@ -1,0 +1,11 @@
+groq:
+  temperature: 0
+  model: qwen/qwen3-32b
+  max_tokens: 2048
+
+orchestration:
+  max_iterations: 5
+  max_history_messages: 12
+
+memory:
+  session_max_messages: 12
