@@ -13,7 +13,7 @@ dependencies = [
     "langfuse>=4.0.1",
     "langgraph>=0.0.39",
     "groq>=0.18.0",
-    "mcp>=1.0.0",
+    "mcp>=1.10.1",
     "mem0ai>=0.1.7",
     "pandas>=2.2.1",
     "plotly>=5.20.0",
@@ -26,4 +26,5 @@ dependencies = [
     "sqlalchemy>=2.0.29",
     "structlog>=25.5.0",
     "tenacity>=8.2.3",
+    "langchain-mcp-adapters>=0.1.0",
 ]

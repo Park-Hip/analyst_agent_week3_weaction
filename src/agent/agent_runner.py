@@ -16,14 +16,15 @@ langfuse_handler = get_langfuse_handler()
 
 class AgentRunner:
     def __init__(self):
-        self.graph = get_graph()
         self.memory = AgentMemory()
 
     async def run_agent_workflow(self, query: str, session_id: str, user_id: str) -> AgentQueryResponse:
         try:
             start_time = time.time()
 
-            input = self._build_input(query, session_id, user_id)
+            self.graph = await get_graph() 
+
+            input = await self._build_input(query, session_id, user_id)
             final_state = await self.graph.ainvoke(
                 input,
                 config={"callbacks":[langfuse_handler]}
@@ -35,7 +36,7 @@ class AgentRunner:
                 {"role": "user", "content": query},
                 {"role": "assistant", "content": final_message}
             ]
-            asyncio.create_task(asyncio.to_thread(self.memory.save_conversation, new_turns, user_id, session_id))
+            await self.memory.save_conversation(new_turns, user_id, session_id)
 
             langfuse.flush()
 
@@ -51,11 +52,11 @@ class AgentRunner:
             raise e
 
     @observe() 
-    def _build_input(self, query: str, session_id: str, user_id: str):
+    async def _build_input(self, query: str, session_id: str, user_id: str):
         try:
             messages = []
 
-            ltm = self.memory.get_long_term_memory(user_id=user_id)
+            ltm = await self.memory.get_long_term_memory(user_id=user_id)
             formatted_ltm = "\n".join(ltm) if ltm else None
             if formatted_ltm:
                 ltm_msg = {
@@ -64,7 +65,7 @@ class AgentRunner:
                 }
                 messages.append(ltm_msg)
 
-            stm = self.memory.get_short_term_memory(session_id=session_id, user_id=user_id)
+            stm = await self.memory.get_short_term_memory(session_id=session_id, user_id=user_id)
             formatted_stm = "\n".join(stm) if stm else None
             if formatted_stm:
                 stm_msg = {

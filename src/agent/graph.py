@@ -1,7 +1,6 @@
 from langgraph.prebuilt import ToolNode, tools_condition
-from src.tools.calculator_tool import calculator_tool
+from src.mcp.client import get_mcp_tools 
 from langgraph.graph import END, START, StateGraph
-from functools import lru_cache
 
 from src.agent.state import AgentState
 from src.core.logger import get_logger
@@ -11,16 +10,15 @@ from src.worker.finalizer import finalizer_node
 
 logger = get_logger(__name__)
 
-ALL_GRAPH_TOOLS = [calculator_tool]
-
 def _route_from_orchestrator(state: AgentState) -> str:
     return state.get("next_node", "finalizer")
 
-@lru_cache(maxsize=1)
-def get_graph():
+async def get_graph():
     builder = StateGraph(AgentState)
 
-    tool_node = ToolNode(ALL_GRAPH_TOOLS)
+    mcp_tools = await get_mcp_tools()
+
+    tool_node = ToolNode(mcp_tools)
     builder.add_node("tools", tool_node)
     builder.add_node("orchestrator", orchestrator_node)
     builder.add_node("calculator", calculator_node)

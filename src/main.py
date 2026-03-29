@@ -13,9 +13,9 @@ logger = get_logger(__name__)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Executes on server startup before accepting traffic."""
-    logger.info("Initializing Agent Graph into cache...")
+    logger.info("Initializing Agent Graph...")
     
-    graph = get_graph()
+    graph = await get_graph()
     
     yield
     logger.info("Shutting down API gracefully...")

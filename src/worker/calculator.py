@@ -8,9 +8,9 @@ system_prompt = settings.prompts_yaml.get("orchestration", {}).get(
     "You are an expert mathematical assistant. Use the calculator tool to answer math questions."
 )
 
-CALCULATOR_TOOLS = [calculator_tool]
+CALCULATOR_TOOLS = ["calculator"]
 
 calculator_node = create_worker_agent(
     system_prompt=system_prompt,
-    tools=CALCULATOR_TOOLS
+    tool_names=CALCULATOR_TOOLS
 )

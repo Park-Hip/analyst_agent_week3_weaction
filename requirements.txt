@@ -8,11 +8,12 @@ mem0ai>=0.1.7
 sqlalchemy>=2.0.29
 plotly>=5.20.0
 pandas>=2.2.1
-langfuse>=2.27.0
 ragas>=0.1.5
 python-dotenv>=1.0.1
 qdrant-client>=1.8.2
-mcp>=1.0.0
 fastmcp>=0.1.0
 structlog>=25.5.0
 langfuse>=4.0.1
+mcp>=1.10.1
+langchain-mcp-adapters>=0.1.0
+

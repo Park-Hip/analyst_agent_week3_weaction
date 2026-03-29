@@ -24,7 +24,7 @@ async def orchestrator_node(state: AgentState):
         sys_msg = {"role": "system", "content": system_prompt}
         messages = [sys_msg] + state["messages"]
 
-        orchestrator_chain = client._llm.with_structured_output(OrchestratorDecision)
+        orchestrator_chain = client._llm.bind_tools([], tool_choice='none').with_structured_output(OrchestratorDecision)
         response = await orchestrator_chain.ainvoke(messages)
 
         return {
