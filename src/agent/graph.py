@@ -1,7 +1,6 @@
 from langgraph.prebuilt import ToolNode, tools_condition
 from src.tools.calculator_tool import calculator_tool
 from langgraph.graph import END, START, StateGraph
-from langgraph.checkpoint.memory import InMemorySaver 
 from functools import lru_cache
 
 from src.agent.state import AgentState
@@ -47,6 +46,5 @@ def get_graph():
     )
     builder.add_edge("finalizer", END)
     
-    checkpointer = InMemorySaver()
-    graph = builder.compile(checkpointer=checkpointer)
+    graph = builder.compile()
     return graph

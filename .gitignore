@@ -18,3 +18,7 @@ venv/
 .codex/
 *.log
 *.sqlite3
+
+website.md
+memory.md
+GEMINI.md

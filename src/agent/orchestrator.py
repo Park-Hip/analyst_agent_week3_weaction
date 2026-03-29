@@ -1,7 +1,5 @@
-from typing import Literal, Optional
+from typing import Literal
 from pydantic import BaseModel, Field
-from langgraph.graph import END
-from langchain.messages import SystemMessage, AIMessage
 
 from src.agent.state import AgentState
 from src.agent.llm_client import LLMClient
@@ -23,7 +21,7 @@ async def orchestrator_node(state: AgentState):
     try:
         client = LLMClient()
 
-        sys_msg = SystemMessage(system_prompt)
+        sys_msg = {"role": "system", "content": system_prompt}
         messages = [sys_msg] + state["messages"]
 
         orchestrator_chain = client._llm.with_structured_output(OrchestratorDecision)
@@ -33,8 +31,11 @@ async def orchestrator_node(state: AgentState):
             "next_node": response.next_worker,
         }
     except Exception as e:
-        logger.error(f"Orchestrator Routing Failure: {str(e)}")
-        fallback_msg = AIMessage(content="Internal Error: Supervisor failed to route. Please ask user to clarify or try again.")
+        logger.error(f"Orchestrator Routing Failure", error = {str(e)}, exc_info=True)
+        fallback_msg = {
+            "role": "assistant",
+            "content": "Internal Error: Supervisor failed to route. Please ask user to clarify or try again."
+        }
         
         return {
             "next_node": "finalizer", 

@@ -1,4 +1,5 @@
 from langchain_groq import ChatGroq
+from typing import List
 
 from src.core.config import settings
 from src.core.logger import get_logger
@@ -25,6 +26,14 @@ class LLMClient:
                 temperature=self.temperature,
                 max_tokens=self.max_tokens,
             )
+    
+    async def agenerate(self, messages: List[dict]):
+        try:
+            response = await self._llm.ainvoke(messages)
+            return response.content
+        except Exception as e:
+            logger.error("LLMClient failed to agenerate.", error=str(e), exc_info=True)
+            raise e
     
 
 

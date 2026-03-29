@@ -1,5 +1,5 @@
 import asyncio
-from langchain.messages import HumanMessage
+
 from src.agent.graph import get_graph
 from src.core.logger import get_logger
 
@@ -9,8 +9,8 @@ async def run_test():
     app_graph = get_graph()
     
     initial_state = {
-        "messages": [HumanMessage(content="Tính 2+3 bằng mấy")],
-        "llm_calls": 0
+        
+        "messages": [{"role": "user", "content": "Tính 2+3 bằng mấy"}],
     }
     
     logger.info("INIT: Testing")
@@ -28,7 +28,7 @@ async def run_test():
                     logger.warning(f"Self-Correction Triggered: {state_update['last_error']}")
                 
     except Exception as e:
-        logger.error(f"FATAL: Graph execution crashed: {e}")
+        logger.error(f"FATAL: Graph execution crashed: {e}", exc_info=True)
 
 if __name__ == "__main__":
     # Ensure your Groq keys load perfectly before running

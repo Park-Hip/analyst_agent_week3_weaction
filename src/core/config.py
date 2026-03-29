@@ -30,10 +30,12 @@ class Settings(BaseSettings):
     app_name: str = Field(default="Data Analyst Agent")
 
     groq_api_key: str | None = Field(default=None)
+    mem0_api_key: str | None = Field(default=None)
 
     langfuse_secret_key: str = Field(default="")
     langfuse_public_key: str = Field(default="")
     langfuse_host: str = Field(default="http://localhost:3000")
+    langfuse_base_url: str = Field(default="http://localhost:3000")
 
     qdrant_url: str = Field(default="http://localhost:6333")
     qdrant_api_key: str = Field(default="")
